@@ -24,4 +24,4 @@ def login():
 
 @app.route("/smn_profile", methods=["GET", "POST"])
 def smn_profile():
-    return render_template('smn_profile.html')
+        return render_template('smn_profile.html')
