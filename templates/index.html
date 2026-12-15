@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="info-container">
+            <h1>никнейм</h1>
+            <h1>описание</h1>
+            <h1>количесво постов</h1>
+        </div>
+        <img class="profile-image">
+    </header>
+    <main>
+        <reshetca class="post">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </reshetca>
+        <button class="add-post">add post</button>
+    </main>
+</body>
+</html> 
+<style>
+    body{
+        margin: 0%;
+    }
+    header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #CAB5B5;
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+    .info-container{
+        flex: 6;
+    }
+    .profile-image{
+        max-width: 100px;
+        height: 100px;
+        flex: 4;
+        background-color: aliceblue;
+    }
+    .main{
+        display: flex;
+    }
+    .post{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        column-gap: 100px;
+        flex: 80%;
+    }
+    .post div {
+        background-color: burlywood;
+        color: gold;
+        padding: 100%;
+    }
+    .add-post{
+        flex:20%;
+        height: 50px;
+        width: 50px;
+        background-color: rgb(235, 233, 243);
+        align-items: center;
+    }
+
+</style>
