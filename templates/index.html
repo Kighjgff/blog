@@ -1,71 +1,169 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Профиль</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        /* ---------- Шапка ---------- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #CAB5B5;
+            padding: 16px 24px;
+        }
+
+        .info-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            /* плашки разной ширины, по контенту */
+            gap: 10px;
+        }
+
+        .badge {
+            margin: 0;
+            padding: 6px 14px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .badge--nick {
+            background-color: #2b4a7a;
+        }
+
+        .badge--desc {
+            background-color: #a0197a;
+            min-width: 320px;
+        }
+
+        .badge--posts {
+            background-color: #2d5a2d;
+        }
+
+        .profile-image {
+            width: 110px;
+            height: 110px;
+            flex: 0 0 110px;
+            border-radius: 50%;
+            background-color: #8b0000;
+            object-fit: cover;
+        }
+
+        /* ---------- Основная часть ---------- */
+        main {
+            background-color: #E6E6E6;
+            padding: 16px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .post {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .post>div {
+            position: relative;
+            background-color: #b5a12b;
+            height: 260px;
+            /* вытянутые вертикальные плитки */
+            border-radius: 2px;
+        }
+
+        /* маленький светлый прямоугольник в правом верхнем углу плитки */
+        .post>div::after {
+            content: "";
+            position: absolute;
+            top: 10px;
+            right: 8px;
+            width: 8px;
+            height: 28px;
+            background-color: #e8e8e8;
+        }
+
+        /* ---------- Нижняя строка: "посты" + кнопка ---------- */
+        .posts-bar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .posts-label {
+            margin: 0;
+            font-size: 16px;
+            color: #111;
+        }
+
+        .add-post {
+            width: 180px;
+            height: 18px;
+            padding: 0;
+            border: none;
+            background-color: #000;
+            color:#fff;
+            /* на макете это чёрная полоса */
+            cursor: pointer;
+        }
+
+        @media(max-width: 800px) {
+            .post {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+        }
+        @media(max-width: 350px) {
+            .post {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 12px;
+        }
+        }
+    </style>
 </head>
+
 <body>
+
     <header>
         <div class="info-container">
-            <h1>никнейм</h1>
-            <h1>описание</h1>
-            <h1>количесво постов</h1>
+            <p class="badge badge--nick">НИК</p>
+            <p class="badge badge--desc">описание</p>
+            <p class="badge badge--posts">кол-во постов</p>
         </div>
-        <img class="profile-image">
+        <img class="profile-image" src="" alt="Аватар">
     </header>
-    <main>
-        <reshetca class="post">
-            <div></div>
-            <div></div>
-            <div></div>
-            <div></div>
-        </reshetca>
-        <button class="add-post">add post</button>
-    </main>
-</body>
-</html> 
-<style>
-    body{
-        margin: 0%;
-    }
-    header{
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background-color: #CAB5B5;
-        padding-left: 13px;
-        padding-right: 13px;
-    }
-    .info-container{
-        flex: 6;
-    }
-    .profile-image{
-        max-width: 100px;
-        height: 100px;
-        flex: 4;
-        background-color: aliceblue;
-    }
-    .main{
-        display: flex;
-    }
-    .post{
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        column-gap: 100px;
-        flex: 80%;
-    }
-    .post div {
-        background-color: burlywood;
-        color: gold;
-        padding: 100%;
-    }
-    .add-post{
-        flex:20%;
-        height: 50px;
-        width: 50px;
-        background-color: rgb(235, 233, 243);
-        align-items: center;
-    }
 
-</style>
+    <main>
+        <div class="post">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+
+        <div class="posts-bar">
+            <p class="posts-label">посты</p>
+            <button class="add-post" type="button" aria-label="add post">добавить пост</button>
+        </div>
+    </main>
+
+</body>
+
+</html>
